@@ -1,15 +1,31 @@
 
 <nav role="navigation" class="navbar navbar-default">
-	<div class="">
-<!-- 		<a href="http://www.javaguides.net" class="navbar-brand">Java Guides</a> -->
-	</div>
-	<div class="navbar-collapse">
-		<ul class="nav navbar-nav">
-			<li class="active"><a href="/">Home</a></li>
-			<li><a href="/list-clovers">Clover</a></li>
-		</ul>
-		<ul class="nav navbar-nav">
-			<li><a href="/logout">Logout</a></li>
-		</ul>
-	</div>
+    <div class="navbar-collapse">
+        <ul class="nav navbar-nav">
+            <li class="active">
+                <a href="${pageContext.request.contextPath}/">Home</a>
+            </li>
+            <li>
+                <a href="${pageContext.request.contextPath}/list-clovers">Clover</a>
+            </li>
+        </ul>
+
+        <ul class="nav navbar-nav">
+            <li>
+                <form action="${pageContext.request.contextPath}/logout"
+                      method="post"
+                      style="display:inline;">
+
+                    <input type="hidden"
+                           name="${_csrf.parameterName}"
+                           value="${_csrf.token}" />
+
+                    <button type="submit"
+                            class="btn btn-link navbar-btn">
+                        Logout
+                    </button>
+                </form>
+            </li>
+        </ul>
+    </div>
 </nav>
