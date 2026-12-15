@@ -3,7 +3,7 @@
 
 <div class="container">
 	<div>
-		<a type="button" class="btn btn-primary btn-md" href="/add-clover">Add
+		<a type="button" class="btn btn-primary btn-md" href="${pageContext.request.contextPath}/add-clover">Add
 			Employee</a>
 	</div>
 	<br>
@@ -42,19 +42,26 @@
 							<td>${clover.pin}</td>
 							<td>${clover.pannumber}</td>
 							<td>${clover.birthdate}</td>
+						 
+							<td>
+							    <a type="button" class="btn btn-success"
+							       href="${pageContext.request.contextPath}/update-clover?id=${clover.id}">
+							       Update
+							    </a>
+							
+							    <a type="button" class="btn btn-warning"
+							       href="${pageContext.request.contextPath}/delete-clover?id=${clover.id}">
+							       Delete
+							    </a>
+							
+							    <a type="button" class="btn btn-success"
+							       href="${pageContext.request.contextPath}/view?id=${clover.id}">
+							       <i class="fa fa-eye"></i>View
+							    </a>
+							</td>
 
-
-
-							 <td><a type="button" class="btn btn-success"
-								href="/update-clover?id=${clover.id}">Update</a> <a
-								type="button" class="btn btn-warning"
 								
-								href="/delete-clover?id=${clover.id}">Delete</a> <a
-								type="button" class="btn btn-success"
-								
-								href="/view?id=${clover.id}"><i class="fa fa-eye"></i>View</a></td>
-								
-								
+							</tr>	
 					</c:forEach>
 
 				</tbody>
